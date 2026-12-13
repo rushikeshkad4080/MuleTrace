@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/public.css">
+<script defer src="/js/public.js"></script>
+<title>MuleTrace | Transaction network analysis</title>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="MuleTrace home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 30V6l16 16L34 6v24M2 19l11 11M34 19 23 30" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>MuleTrace</a>
+<nav aria-label="Main"><a href="#analysis">Analysis</a><a href="#method">Methodology</a><a href="#reports">Reporting</a></nav>
+<!-- The server checks the session. A signed-in investigator can go straight to the workspace. -->
+<a href="/workspace.html" class="access">Sign in <span aria-hidden="true">&#8599;</span></a>
+</div></header>
+<main>
+<section class="dark"><div class="wrap hero">
+<div class="intro">
+<div class="label">Financial investigations</div>
+<h1>Trace the flow<br><em>of funds.</em></h1>
+<p>Investigate potential money mule activity by following transfers across accounts, examining timing and reviewing the evidence behind each risk score.</p>
+<div class="actions"><a class="primary" href="/workspace.html">Open workspace <span aria-hidden="true">&#8599;</span></a><a href="#analysis">Explore the analysis &nbsp; &#8595;</a></div>
+</div>
+<!-- The lines illustrate transfers. They do not represent a customer's account or a live investigation. -->
+<figure><div class="drawing" aria-hidden="true">
+<svg viewBox="0 0 640 480" fill="none">
+<defs>
+<linearGradient id="wire"><stop stop-color="#46828e" stop-opacity=".2"/><stop offset=".38" stop-color="#8bc9ce"/><stop offset=".65" stop-color="#e5c697"/><stop offset="1" stop-color="#ba9164" stop-opacity=".25"/></linearGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".85" fill="#7e9cae" opacity=".35"/></pattern>
+</defs>
+<rect x="10" y="10" width="620" height="460" fill="url(#dots)"/>
+<g stroke="#769aa9" opacity=".32"><circle cx="320" cy="240" r="185"/><circle cx="320" cy="240" r="145" stroke-dasharray="2 6"/><path d="M320 10v460M10 240h620" stroke-dasharray="3 7"/></g>
+<g id="strands" stroke="url(#wire)" stroke-width=".9"></g>
+<g stroke="#f2d4a4" stroke-width="1.6" class="signal">
+<path d="M20 120H125C230 120 202 240 320 240S410 80 520 80H620"/>
+<path d="M20 360H125C230 360 202 240 320 240S410 400 520 400H620"/>
+</g>
+<g fill="#0c1c2b" stroke="#a5d7d7" stroke-width="2"><circle cx="125" cy="120" r="6"/><circle cx="125" cy="360" r="6"/><circle cx="520" cy="80" r="6"/><circle cx="520" cy="400" r="6"/></g>
+<circle cx="320" cy="240" r="27" stroke="#edcf9e" opacity=".55"/><circle cx="320" cy="240" r="15" fill="#0c1c2b" stroke="#edcf9e"/><circle cx="320" cy="240" r="5" fill="#edcf9e"/>
+</svg></div>
+<figcaption><span>Fig. 01 &nbsp; / &nbsp; Transfer paths</span><button type="button" class="motion">Pause motion</button></figcaption>
+</figure>
+</div></section>
+<!-- The expandable questions let a visitor read one explanation at a time without leaving the page. -->
+<section class="wrap split" id="analysis">
+<div><div class="label">Analysis</div><h2>What makes a transfer worth reviewing?</h2></div>
+<div class="topics">
+<details name="topics" open><summary>Transaction patterns</summary><p>Compare incoming and outgoing amounts, transfer frequency and the number of distinct counterparties.</p></details>
+<details name="topics"><summary>Holding time</summary><p>Check how soon funds leave an account after a deposit. Short intervals and repeated bursts can help prioritize a review.</p></details>
+<details name="topics"><summary>Network position</summary><p>Follow the direction of transfers and identify accounts that link separate groups. The network view focuses on medium, high and critical risk.</p></details>
+</div></section>
+<section class="method" id="method"><div class="wrap">
+<div class="label">Methodology</div><h2>From transaction records to a risk score.</h2>
+<ol><li><h3>Validate the CSV</h3><p>Check required fields, rejected rows and duplicate transactions before analysis.</p></li>
+<li><h3>Map the transfers</h3><p>Connect senders and recipients, then measure each account&rsquo;s activity and position in the network.</p></li>
+<li><h3>Review the score</h3><p>Examine behavioral rules and clustering results together. A risk score guides investigation and cannot establish wrongdoing.</p></li></ol>
+</div></section>
+<section class="wrap split" id="reports"><div><div class="label">Reporting</div><h2>Return to the evidence.</h2></div>
+<div><p>Open a previous upload, search for an account and review its saved transaction history, risk indicators and explanation. Print the report or save it as a PDF.</p><a class="primary" href="/workspace.html">Open workspace <span aria-hidden="true">&#8599;</span></a></div></section>
+</main>
+<footer><div class="bar wrap"><a class="brand" href="/" aria-label="MuleTrace home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 30V6l16 16L34 6v24M2 19l11 11M34 19 23 30" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>MuleTrace</a><span>Money Mule Detection &amp; Transaction Network Analysis System</span></div></footer>
+</body></html>

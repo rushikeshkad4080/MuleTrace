@@ -1,0 +1,13 @@
+
+/data/
+/target/
+
+.env
+.env.*
+
+/tmp/
+/output/
+/screenshots/
+*.mv.db
+*.trace.db
+*.log

@@ -1,0 +1,37 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MuleTrace - Gmail sign-in",
+            "type": "java",
+            "request": "launch",
+            "mainClass": "com.muledetection.MoneyMuleDetectionApplication",
+            "cwd": "${workspaceFolder}",
+            "console": "internalConsole",
+            "env": {
+                "MULETRACE_APPROVED_EMAILS": "${input:approved}",
+                "GMAIL_ADDRESS": "${input:sender}",
+                "GMAIL_APP_PASSWORD": "${input:appPassword}",
+                "RESEND_API_KEY": ""
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "approved",
+            "type": "promptString",
+            "description": "Approved email addresses, separated by commas. Include your own sign-in address."
+        },
+        {
+            "id": "sender",
+            "type": "promptString",
+            "description": "Gmail address that sends MuleTrace codes"
+        },
+        {
+            "id": "appPassword",
+            "type": "promptString",
+            "description": "Google app password for the sender (16 characters without spaces)",
+            "password": true
+        }
+    ]
+}

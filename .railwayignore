@@ -1,0 +1,12 @@
+/data
+/target
+/output
+/tmp
+/screenshots
+/.vscode
+/.git
+.env
+.env.*
+*.mv.db
+*.trace.db
+*.log

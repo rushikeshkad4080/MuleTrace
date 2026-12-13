@@ -1,0 +1,112 @@
+*{box-sizing:border-box}
+/* The landing page and sign-in form use these same colors and type choices. */
+:root{--ink:#0b1c2c;--paper:#f8f8f5;--gold:#e9c995;--line:#cdd4d6;--muted:#506171;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #549fc3;outline-offset:4px}
+.wrap{width:min(87%,1400px);margin:auto}
+.dark,header,footer{color:var(--paper);background:var(--ink)}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff24}
+.bar,.brand,nav,.primary,.access,.actions,figcaption{display:flex;align-items:center}
+.bar,figcaption{justify-content:space-between}
+.bar{height:82px}
+.brand{width:fit-content;gap:12px;font-size:24px;letter-spacing:-1px;font-weight:600}
+.brand svg{width:33px;color:var(--gold)}
+nav{gap:3vw;color:#c4d0d9}
+nav,.access,.actions,.primary,.back{font-size:14px;font-weight:500}
+a,button{transition:color .22s,background .22s,border-color .22s}
+nav a:hover,nav a[aria-current],.actions a:not(.primary):hover,.motion:hover{color:var(--gold)}
+.access,.primary{gap:25px;justify-content:center;border-radius:4px}
+.access{border:1px solid #71808a;padding:8px 20px}
+.access:hover{border-color:var(--gold);color:var(--gold)}
+.primary{width:fit-content;background:var(--ink);color:white;padding:15px 24px;font-weight:600}
+.primary:hover{background:#25435b}
+.primary span,.access span{font-size:19px;line-height:1;transition:translate .25s}
+.primary:hover span,.access:hover span{translate:3px -1px}
+.dark .primary{background:var(--gold);color:var(--ink)}
+.dark .primary:hover{background:#f8dfb6}
+.hero,.split{display:grid;align-items:center;grid-template-columns:1fr 1.04fr;gap:5%}
+.hero{padding:clamp(70px,8vw,135px) 0;min-height: min(740px,80vh)}
+.label,figcaption,small{font:11px/1.5 Consolas,monospace;letter-spacing:.15em;text-transform:uppercase}
+.label{display:flex;align-items:center;gap:14px;color:#456271}
+.label:before{content:"";width:32px;height:1px;background:currentColor}
+.dark .label,em{color:var(--gold)}
+h1,h2{font:400 clamp(40px,4.1vw,70px)/1.08 var(--serif);letter-spacing:-.047em;margin:24px 0}
+.hero h1{font-size:clamp(58px,6.4vw,102px);line-height:.99;margin:32px 0}
+p{color:var(--muted);margin:0;max-width:52ch;line-height:1.75}
+.intro p{color:#c2cfda;max-width:48ch;font-size:clamp(16px,1.22vw,20px)}
+.actions{margin-top:38px;gap:28px;flex-wrap:wrap}
+figure{margin:0}
+.drawing svg{width:100%;display:block}
+figcaption{margin:16px 2% 0;border-top:1px solid #ffffff30;padding-top:16px;color:#b4c5d0;font-size:10px}
+.motion{font:12px "Segoe UI",sans-serif}
+/* Moving a short dash along the existing lines gives the impression of a transfer without redrawing the diagram. */
+.signal{stroke-dasharray:10 650;stroke-linecap:round;animation:trace 7s linear infinite}
+.signal path+path{stroke-dasharray:8 380}
+.paused .signal{animation-play-state:paused}
+@keyframes trace{to{stroke-dashoffset:-660}}
+.split,.method{padding:clamp(68px,8vw,130px) 0;scroll-margin-top:74px}
+.split h2{max-width:15ch}
+.topics{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:22px 0;font-size:20px;letter-spacing:-.03em}
+summary:after{content:"+";font-weight:300}
+details[open] summary:after{content:"\2212"}
+details p{padding-bottom:24px}
+.method{background:#e9eeef}
+ol{padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;list-style:none;counter-reset:step}
+li{border-top:1px solid #9eafb6;padding-top:20px;counter-increment:step}
+li:before{content:counter(step,decimal-leading-zero);font:14px Consolas,monospace;color:#456271}
+h3{font-size:21px;font-weight:500;letter-spacing:-.03em;margin:22px 0 10px}
+#reports .primary{margin-top:26px}
+footer .bar{min-height:116px;color:#bfccd6;font-size:13px;gap:20px}
+.login{display:grid;grid-template-columns:48% 52%;min-height:100svh}
+.login aside,.login main{display:flex;flex-direction:column;justify-content:space-between;padding:6vh 7vw;gap:42px}
+.login aside{position:relative;isolation:isolate;overflow:hidden}
+.lockup{margin:8vh 0 auto}
+.login h2{font-size:clamp(44px,4.4vw,84px)}
+.login .drawing{position:absolute;z-index:-1;width:110%;bottom:-14%;left:-5%;opacity:.83;mask-image:linear-gradient(transparent,#000 43%)}
+.login .signal{animation-iteration-count:1;animation-duration:4s}
+form{width:min(100%,410px);margin:auto}
+form h1{font-size:60px;margin:22px 0 12px}
+label{display:block;font-size:14px;font-weight:600;margin:24px 0 8px}
+input{width:100%;padding:12px 15px;border:1px solid #a8b4bc;border-radius:4px;background:white}
+#notice{color:#97382d;font-size:14px;margin:20px 0}
+form .primary{width:100%;justify-content:space-between}
+form button:disabled{opacity:.55;cursor:wait}
+.back:hover,#code-actions button:hover{text-decoration:underline}
+small{color:var(--muted)}
+@media(max-width:950px){
+.hero,.split{grid-template-columns:1fr;gap:40px}
+.hero{padding:66px 0 42px}.hero h1{font-size:clamp(min(14vw,60px),11vw,92px)}
+figure{width:min(100%,600px);margin:auto}
+.split h2{max-width:22ch;margin-bottom:0}
+.login{grid-template-columns:40% 60%}.login aside,.login main{padding:5vh 5vw}
+}
+/* On smaller screens the sign-in fields take priority over the decorative illustration. */
+@media(max-width:720px){
+nav,.lockup,.login .drawing{display:none}
+.bar{height:70px}.brand{font-size:21px;gap:8px}.brand svg{width:26px}
+.access{padding:8px 14px;gap:12px}
+.actions{gap:20px}.actions .primary{padding:14px 18px}
+ol{grid-template-columns:1fr;gap:32px;margin-top:38px}
+footer .bar{flex-direction:column;align-items:start;justify-content:center;height:auto;padding:30px 0}
+.login{display:flex;flex-direction:column}.login aside{padding:18px 7vw}
+.login main{flex:1;padding:30px 7vw}.login h1{font-size:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.intro,form,details[open] p{animation:arrive .55s ease-out both}
+figure{animation:arrive .8s .1s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+/* Keep all the information available when the visitor has asked for less movement. */
+@media(prefers-reduced-motion:reduce){.signal,.motion{display:none}*{transition:none!important}}
+#code{font:24px Consolas,monospace;letter-spacing:.22em}
+#email[readonly]{background:#eff2f3;color:#405668}
+#code-actions:not([hidden]){display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:14px}
+#submit-label{font:inherit;translate:none}
+#instructions{min-height:3.5em}
+#notice:empty{margin:24px 0 0}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/css/public.css">
+<script defer src="/js/public.js"></script>
+<title>MuleTrace | Investigator sign in</title>
+</head>
+<body class="login">
+<aside class="dark"><a class="brand" href="/" aria-label="MuleTrace home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 30V6l16 16L34 6v24M2 19l11 11M34 19 23 30" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>MuleTrace</a>
+<div class="lockup"><div class="label">Financial investigations</div>
+<h2>Transaction network<br><em>analysis.</em></h2></div><div class="drawing" aria-hidden="true">
+<svg viewBox="0 0 640 480" fill="none">
+<defs>
+<linearGradient id="wire"><stop stop-color="#46828e" stop-opacity=".2"/><stop offset=".38" stop-color="#8bc9ce"/><stop offset=".65" stop-color="#e5c697"/><stop offset="1" stop-color="#ba9164" stop-opacity=".25"/></linearGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r=".85" fill="#7e9cae" opacity=".35"/></pattern>
+</defs>
+<rect x="10" y="10" width="620" height="460" fill="url(#dots)"/>
+<g stroke="#769aa9" opacity=".32"><circle cx="320" cy="240" r="185"/><circle cx="320" cy="240" r="145" stroke-dasharray="2 6"/><path d="M320 10v460M10 240h620" stroke-dasharray="3 7"/></g>
+<g id="strands" stroke="url(#wire)" stroke-width=".9"></g>
+<g stroke="#f2d4a4" stroke-width="1.6" class="signal">
+<path d="M20 120H125C230 120 202 240 320 240S410 80 520 80H620"/>
+<path d="M20 360H125C230 360 202 240 320 240S410 400 520 400H620"/>
+</g>
+<g fill="#0c1c2b" stroke="#a5d7d7" stroke-width="2"><circle cx="125" cy="120" r="6"/><circle cx="125" cy="360" r="6"/><circle cx="520" cy="80" r="6"/><circle cx="520" cy="400" r="6"/></g>
+<circle cx="320" cy="240" r="27" stroke="#edcf9e" opacity=".55"/><circle cx="320" cy="240" r="15" fill="#0c1c2b" stroke="#edcf9e"/><circle cx="320" cy="240" r="5" fill="#edcf9e"/>
+</svg></div>
+</aside>
+<main>
+<a class="back" href="/">&#8592; &nbsp; Back to MuleTrace</a>
+<!-- The first step requests a code. Only the second step submits it to Spring Security. -->
+<form method="post" action="/login">
+<div class="label">Investigator access</div>
+<h1>Sign in</h1>
+<p id="instructions">Enter your approved email address to receive a one-time sign-in code.</p>
+<label for="email">Email address</label>
+<input id="email" type="email" required autocomplete="email" name="email" maxlength="254" autocapitalize="none" spellcheck="false">
+<div id="verification" hidden>
+<label for="code">8-digit sign-in code</label>
+<input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{8}" autocomplete="one-time-code" maxlength="8" required disabled>
+</div>
+<input type="hidden" name="_csrf">
+<p id="notice" role="alert"></p>
+<button id="submit-login" type="submit" disabled class="primary"><span id="submit-label">Send code</span><span aria-hidden="true">&#8594;</span></button>
+<div id="code-actions" hidden>
+<button id="change-email" type="button">Change email</button>
+<button id="resend" type="button">Resend code</button>
+</div>
+<noscript>Enable JavaScript to request a sign-in code.</noscript>
+</form>
+<small>Authorized investigators only</small>
+</main></body></html>

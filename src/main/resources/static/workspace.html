@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,"><title>MuleTrace | Money Mule Detection &amp; Transaction Network Analysis System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <!-- Each menu item's data-view matches a section below. The script uses that link to switch screens. -->
+    <aside class="sidebar">
+        <div class="brand-panel">
+            <div class="brand-title">
+                <a href="/" aria-label="MuleTrace home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 30V6l16 16L34 6v24M2 19l11 11M34 19 23 30" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>MuleTrace</a>
+            </div>
+            <div class="brand-subtitle">Money Mule Detection &amp; Transaction Network Analysis System</div>
+            <div class="brand-badge">Final-Year Engineering Project</div>
+        </div>
+
+        <nav class="nav-container">
+            <div class="nav-group-title">ANALYSIS</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="nav-link active" data-view="dashboard" id="nav-dashboard">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="upload" id="nav-upload">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        Dataset management
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="network" id="nav-network">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                        Transaction Network
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-group-title">INVESTIGATION</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="nav-link" data-view="suspicious" id="nav-suspicious">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                        Suspicious Accounts
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="investigation" id="nav-investigation">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+                        Account Investigation
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-group-title">EVALUATION</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="nav-link" data-view="models" id="nav-models">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        Model Comparison
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-group-title">REPORTING</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="nav-link" data-view="reports" id="nav-reports">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                        Reports
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-view="history" id="nav-history">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l4 2"/></svg>
+                        History
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer"><a href="/">Return home</a>
+<form action="/logout" method="post"><input type="hidden" name="_csrf"><button class="btn btn-secondary" disabled>Sign out</button></form></div>
+</aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menu" class="btn btn-secondary" aria-label="Toggle navigation">&#9776;</button><h1 class="page-title" id="page-title">Overview</h1>
+                <div class="topbar-meta" id="topbar-status">Checking dataset...</div>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-primary" id="btn-run-analysis" disabled title="Execute Rule Engine, JGraphT Graph Analytics & ML Anomaly Pipeline">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Run Detection Pipeline
+                </button>
+            </div>
+        </header>
+
+        <main class="content-body">
+
+            <!-- VIEW 1: DASHBOARD -->
+            <section id="view-dashboard" class="view-section active">
+                
+                <!-- Section 1: Dataset Summary -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></svg>
+                            Dataset Summary
+                        </div>
+                        <div class="panel-meta" id="kpi-date-range">Date Coverage: -</div>
+                    </div>
+                    <div class="metrics-row" style="margin-bottom: 0;">
+                        <div class="metric-block">
+                            <div class="metric-label">Total Transactions</div>
+                            <div class="metric-value" id="kpi-total-tx">0</div>
+                            <div class="metric-sub">Financial transfer records</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Total Accounts Monitored</div>
+                            <div class="metric-value" id="kpi-total-acc">0</div>
+                            <div class="metric-sub">Vertices in transaction graph</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Total Transferred Volume</div>
+                            <div class="metric-value" id="kpi-total-volume">₹0.00</div>
+                            <div class="metric-sub" id="kpi-avg-volume">Avg Tx: ₹0.00</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Valid Records</div>
+                            <div class="metric-value" id="kpi-valid-records" style="color: var(--risk-low-text);">0</div>
+                            <div class="metric-sub">Schema-compliant rows</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Invalid Records</div>
+                            <div class="metric-value" id="kpi-invalid-records" style="color: var(--risk-critical-text);">0</div>
+                            <div class="metric-sub">Quarantined for audit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Risk Classification Distribution -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                            Risk Classification Distribution
+                        </div>
+                        <div class="panel-meta">Calibrated 0–100 Multi-Criteria Scoring (65% Behavioral Rules + 35% ML Anomaly)</div>
+                    </div>
+                    <div class="risk-dist-grid">
+                        <div class="risk-dist-card critical">
+                            <div class="risk-dist-header">
+                                <span class="risk-dist-title">CRITICAL RISK</span>
+                                <span class="risk-dist-score">Score 81–100</span>
+                            </div>
+                            <div class="risk-dist-count" id="stat-critical">0</div>
+                            <div class="risk-dist-desc">Immediate investigation priority; rapid pass-through &amp; high fan-in</div>
+                        </div>
+                        <div class="risk-dist-card high">
+                            <div class="risk-dist-header">
+                                <span class="risk-dist-title">HIGH RISK</span>
+                                <span class="risk-dist-score">Score 61–80</span>
+                            </div>
+                            <div class="risk-dist-count" id="stat-high">0</div>
+                            <div class="risk-dist-desc">Elevated mule characteristics, burst transfers, or network bridges</div>
+                        </div>
+                        <div class="risk-dist-card medium">
+                            <div class="risk-dist-header">
+                                <span class="risk-dist-title">MEDIUM RISK</span>
+                                <span class="risk-dist-score">Score 31–60</span>
+                            </div>
+                            <div class="risk-dist-count" id="stat-medium">0</div>
+                            <div class="risk-dist-desc">Moderate behavioral anomalies requiring supervisory triage</div>
+                        </div>
+                        <div class="risk-dist-card low">
+                            <div class="risk-dist-header">
+                                <span class="risk-dist-title">LOW RISK</span>
+                                <span class="risk-dist-score">Score 0–30</span>
+                            </div>
+                            <div class="risk-dist-count" id="stat-low">0</div>
+                            <div class="risk-dist-desc">Standard transactional behavior within baseline parameters</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Detection Summary (Highest-Risk Accounts & Dominant Indicators) -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+                    <div class="panel" style="margin-bottom: 0;">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                Priority Accounts Requiring Investigation
+                            </div>
+                            <button class="btn btn-secondary btn-sm" id="btn-view-all-suspicious">View All Directory</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-dashboard-priority">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Account ID</th>
+                                        <th class="num">Risk Score</th>
+                                        <th>Category</th>
+                                        <th class="num">Pass-Through</th>
+                                        <th class="num">Avg Holding</th>
+                                        <th class="num">Betweenness</th>
+                                        <th>Dominant Indicator</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="9" style="text-align:center; color: var(--text-muted); padding: 14px;">Loading accounts...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel" style="margin-bottom: 0;">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                                Dominant Risk Indicators
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-dominant-indicators">
+                                <thead>
+                                    <tr>
+                                        <th>Rule Indicator</th>
+                                        <th class="num">Trigger Count</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="2" style="text-align:center; color: var(--text-muted); padding: 14px;">Analyzing rules...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="insights"><article class="panel"><h3>Transactions by active day</h3><div id="daily"></div><p id="range"></p></article><article class="panel"><h3>Network preview</h3><button id="mini" aria-label="Open transaction network"></button></article></div>
+</section>
+
+            <!-- VIEW 2: DATASET (CSV INGESTION & VALIDATION) -->
+            <!-- Choosing a file starts the upload right away, so we ask for the optional name before the file picker. -->
+            <section id="view-upload" class="view-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                            Upload transactions
+                        </div>
+                        <div class="panel-meta">Supports RFC 4180 CSV &amp; UTF-8 BOM encoding</div>
+                    </div>
+
+                    <label class="dataset-name">Dataset name (optional)
+                        <input class="form-control" id="dataset-name" maxlength="100" placeholder="e.g. December branch review" autocomplete="off">
+                        <span>Enter a name before choosing a CSV, or use the filename. You can rename it in History.</span>
+                    </label>
+                    <div id="progress" role="status"></div><div class="dropzone" id="csv-dropzone">
+                        <svg class="dropzone-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" x2="8" y1="13" y2="13"/>
+                            <line x1="16" x2="8" y1="17" y2="17"/>
+                            <line x1="10" x2="8" y1="9" y2="9"/>
+                        </svg>
+                        <div class="dropzone-title">Drop a transaction CSV here</div>
+                        <div class="dropzone-desc">A valid upload replaces the current dataset and runs detection automatically.</div>
+                        <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('csv-file-input').click()">Choose CSV</button>
+                    </div>
+
+                    <div class="schema-box">
+                        <strong>Expected Schema:</strong>
+                        <code>transaction_id (String), sender_account (String), receiver_account (String), amount (Decimal &gt; 0), timestamp (ISO-8601/YYYY-MM-DD HH:MM:SS), transaction_type (TRANSFER/DEPOSIT/WITHDRAWAL)</code>
+                    </div>
+                </div>
+
+                <!-- Validation Status & Metrics -->
+                <div class="panel" id="validation-panel" style="display: none;">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            Validation Assessment Report
+                        </div>
+                        <div class="panel-meta" id="val-filename">dataset.csv</div>
+                    </div>
+                    <div class="metrics-row">
+                        <div class="metric-block">
+                            <div class="metric-label">Total Records Processed</div>
+                            <div class="metric-value" id="val-total">0</div>
+                            <div class="metric-sub">Total CSV lines parsed</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Valid Records</div>
+                            <div class="metric-value" id="val-valid" style="color: var(--risk-low-text);">0</div>
+                            <div class="metric-sub">Ingested into graph model</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Invalid Records</div>
+                            <div class="metric-value" id="val-invalid" style="color: var(--risk-critical-text);">0</div>
+                            <div class="metric-sub">Quarantined records</div>
+                        </div>
+                        <div class="metric-block">
+                            <div class="metric-label">Duplicate Transaction IDs</div>
+                            <div class="metric-value" id="val-duplicate" style="color: var(--risk-medium-text);">0</div>
+                            <div class="metric-sub">Duplicate primary keys</div>
+                        </div>
+                    </div>
+
+                    <!-- Quarantined Invalid Rows Table -->
+                    <div class="panel-header" style="margin-top: 14px;">
+                        <div class="panel-title" style="font-size: 0.82rem;">Quarantined Records Audit Table</div>
+                        <div class="panel-meta" id="val-quarantine-status">Displaying validation rejection details</div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-invalid-records-embedded">
+                            <thead>
+                                <tr>
+                                    <th>Row #</th>
+                                    <th>Transaction ID</th>
+                                    <th>Failure Reason</th>
+                                    <th>Raw Record Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-invalid-records-body">
+                                <tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 14px;">No invalid rows detected. Dataset is fully valid.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <article class="panel" id="preview-panel" hidden><h3>Accepted transactions / first eight rows</h3><div class="table-responsive"><table><thead><tr><th>ID</th><th>Sender</th><th>Receiver</th><th>Amount</th><th>Timestamp</th></tr></thead><tbody id="preview"></tbody></table></div></article>
+</section>
+
+            <!-- VIEW 3: SUSPICIOUS ACCOUNTS DIRECTORY -->
+            <section id="view-suspicious" class="view-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+                            Suspicious Account Directory &amp; Triage
+                        </div>
+                        <div class="panel-meta" id="suspicious-count-meta">Showing 0 accounts</div>
+                    </div>
+
+                    <div class="toolbar">
+                        <div class="toolbar-group">
+                            <input type="text" class="form-control" id="search-account" placeholder="Filter by Account ID..." style="width: 250px;">
+                            <select class="form-control" id="filter-risk-category">
+                                <option value="">All Categories (Low, Med, High, Crit)</option>
+                                <option value="CRITICAL">Critical Only (Score &gt; 80)</option>
+                                <option value="HIGH">High &amp; Critical (Score &gt; 60)</option>
+                                <option value="MEDIUM">Medium, High &amp; Critical (Score &gt; 30)</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-group">
+                            <span style="font-size: 0.74rem; color: var(--text-muted);">Rows per page:</span>
+                            <select class="form-control" id="page-size-select" style="width: 70px;">
+                                <option value="15">15</option>
+                                <option value="30">30</option>
+                                <option value="50">50</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-suspicious">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="rank">Rank</th>
+                                    <th class="sortable" data-sort="accountId">Account ID</th>
+                                    <th class="num sortable" data-sort="riskScore">Risk Score</th>
+                                    <th class="sortable" data-sort="riskCategory">Risk Category</th>
+                                    <th class="num sortable" data-sort="incomingAmount">Incoming (₹)</th>
+                                    <th class="num sortable" data-sort="outgoingAmount">Outgoing (₹)</th>
+                                    <th class="num sortable" data-sort="rapidTransferCount">Rapid Transfers</th>
+                                    <th class="num sortable" data-sort="passThroughRatio">Pass-Through</th>
+                                    <th class="num sortable" data-sort="betweennessCentrality">Betweenness</th>
+                                    <th class="num sortable" data-sort="pageRank">PageRank</th>
+                                    <th>Investigation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="11" style="text-align:center; color: var(--text-muted); padding: 20px;">Loading accounts repository...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-bar" id="pagination-container">
+                        <div id="pagination-info">Showing 0–0 of 0 accounts</div>
+                        <div class="pagination-controls">
+                            <button class="btn btn-secondary btn-sm" id="btn-prev-page" disabled>Previous</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-next-page" disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: ACCOUNT INVESTIGATION (Detailed Dossier) -->
+            <!-- One layout serves every account. The script fills it with the selected account's measurements and reasons. -->
+            <section id="view-investigation" class="view-section">
+                
+                <!-- Account Identification Header -->
+                <div class="investigation-header-panel">
+                    <div class="inv-account-headline">
+                        <div style="font-size: 0.70rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">Account Identification:</div>
+                        <div class="inv-account-id" id="inv-account-id">Select an Account</div>
+                        <span class="badge badge-LOW" id="inv-badge">LOW</span>
+                    </div>
+                    <div class="topbar-actions">
+                        <button class="btn btn-secondary btn-sm" id="btn-inv-network">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                            View Ego Network
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="btn-inv-print">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                            Generate Dossier Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="inv-grid-two-col">
+                    <!-- Left Column: Risk Score & Indicators -->
+                    <div>
+                        <div class="inv-score-box">
+                            <div class="metric-label">Calculated Composite Risk Score</div>
+                            <div class="inv-score-number" id="inv-score" style="color: var(--risk-critical);">0.0</div>
+                            <div class="inv-score-meta" id="inv-score-breakdown">Rule Score: 0.0 | ML Anomaly: 0.0</div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title" style="font-size: 0.80rem;">Triggered Behavioral Indicators</div>
+                            </div>
+                            <div id="inv-indicators-container">
+                                <div style="font-size: 0.76rem; color: var(--text-muted);">No indicators triggered.</div>
+                            </div>
+                        </div>
+
+                        <!-- Graph Centrality Metrics (JGraphT) -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title" style="font-size: 0.80rem;">Network Topology Analysis</div>
+                                <div class="panel-meta">JGraphT Engine</div>
+                            </div>
+                            <table class="spec-table">
+                                <tbody>
+                                    <tr><td class="spec-label">Total Degree:</td><td class="spec-val" id="inv-degree">0</td></tr>
+                                    <tr><td class="spec-label">In-Degree / Out-Degree:</td><td class="spec-val" id="inv-in-out-degree">0 / 0</td></tr>
+                                    <tr><td class="spec-label">Betweenness Centrality:</td><td class="spec-val" id="inv-betweenness">0.0000</td></tr>
+                                    <tr><td class="spec-label">PageRank Centrality:</td><td class="spec-val" id="inv-pagerank">0.0000</td></tr>
+                                    <tr><td class="spec-label">Connected Counterparties:</td><td class="spec-val" id="inv-counterparties">0</td></tr>
+                                    <tr><td class="spec-label">High-Risk Connections:</td><td class="spec-val" id="inv-high-risk-links" style="color: var(--risk-critical-text);">0</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Rationale, Flow Dynamics, History, Connections -->
+                    <div>
+                        <!-- Risk Explanation Panel -->
+                        <div class="rationale-panel">
+                            <div class="rationale-title">Decision-Support Detection Rationale</div>
+                            <div class="rationale-text" id="inv-explanation">
+                                Select an account from the suspicious directory to inspect detailed behavioral analysis and evidence trails.
+                            </div>
+                        </div>
+
+                        <!-- Transaction Flow Behavior -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title" style="font-size: 0.80rem;">Transaction Behavior &amp; Flow Dynamics</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <table class="spec-table">
+                                    <tbody>
+                                        <tr><td class="spec-label">Total Incoming:</td><td class="spec-val" id="inv-in-amount">₹0.00</td></tr>
+                                        <tr><td class="spec-label">Total Outgoing:</td><td class="spec-val" id="inv-out-amount">₹0.00</td></tr>
+                                        <tr><td class="spec-label">Incoming Tx Count:</td><td class="spec-val" id="inv-in-count">0</td></tr>
+                                        <tr><td class="spec-label">Outgoing Tx Count:</td><td class="spec-val" id="inv-out-count">0</td></tr>
+                                    </tbody>
+                                </table>
+                                <table class="spec-table">
+                                    <tbody>
+                                        <tr><td class="spec-label">Pass-Through Ratio:</td><td class="spec-val" id="inv-pass-through">0.0%</td></tr>
+                                        <tr><td class="spec-label">Avg Holding Time:</td><td class="spec-val" id="inv-avg-hold">0.0 min</td></tr>
+                                        <tr><td class="spec-label">Rapid Transfers (&le;15m):</td><td class="spec-val" id="inv-rapid-count">0</td></tr>
+                                        <tr><td class="spec-label">Transaction Bursts:</td><td class="spec-val" id="inv-bursts">0</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Connected High-Risk Counterparties -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title" style="font-size: 0.80rem;">Connected Counterparties</div>
+                            </div>
+                            <div class="callout-box">
+                                <strong>Analytical Note:</strong> Counterparties are displayed for topological network analysis. Connected accounts are not automatically classified as fraudulent merely because they transact with the subject account.
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table" id="table-inv-high-risk">
+                                    <thead>
+                                        <tr>
+                                            <th>Counterparty</th>
+                                            <th>Category</th>
+                                            <th class="num">Risk Score</th>
+                                            <th>Direction</th>
+                                            <th class="num">Total Transferred</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td colspan="6" style="text-align:center; color: var(--text-muted); padding: 12px;">No linked counterparties found.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Transaction History Table -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div class="panel-title" style="font-size: 0.80rem;">Account Transaction History</div>
+                                <div class="panel-meta" id="inv-tx-count-meta">Audited records</div>
+                            </div>
+                            <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+                                <table class="data-table" id="table-inv-txs">
+                                    <thead>
+                                        <tr>
+                                            <th>Tx ID</th>
+                                            <th>Sender Account</th>
+                                            <th>Receiver Account</th>
+                                            <th class="num">Amount (₹)</th>
+                                            <th>Timestamp</th>
+                                            <th>Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td colspan="6" style="text-align:center; color: var(--text-muted); padding: 12px;">No transactions found.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: TRANSACTION NETWORK (Cytoscape.js Workstation) -->
+            <!-- Keep the graph, filters and details together so a reviewer can inspect a node without losing the network. -->
+            <section id="view-network" class="view-section">
+                <div class="panel" style="margin-bottom: 12px; padding: 10px 14px;">
+                    <div class="toolbar" style="margin-bottom: 0;">
+                        <div class="toolbar-group">
+                            <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);">Focus Account:</span>
+                            <input type="text" class="form-control" id="graph-focus-input" placeholder="Account ID" style="width: 220px;">
+                            <button class="btn btn-primary btn-sm" id="btn-graph-focus">Focus Ego Network</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-graph-reset">Show Global Network</button>
+                        </div>
+                        <div class="toolbar-group">
+                            <span style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);">Risk:</span>
+                            <select class="form-control" id="graph-risk" aria-label="Filter by risk"><option value="">Medium and above</option><option value="CRITICAL">CRITICAL</option><option value="HIGH">HIGH</option><option value="MEDIUM">MEDIUM</option></select>
+<select aria-label="Layout" class="form-control" id="graph-layout-select" style="width: 170px;">
+                                <option value="cose">Force-Directed (CoSE)</option>
+                                <option value="concentric">Concentric (Risk-based)</option>
+                                <option value="circle">Circular Topology</option>
+                                <option value="breadthfirst">Hierarchical Flow</option>
+                            </select>
+                            <button class="btn btn-secondary btn-sm" id="btn-graph-fit">Fit Canvas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="graph-count" role="status"></p><div class="graph-stage">
+                    <div id="cy"></div>
+
+                    <!-- Graph Legend -->
+                    <div class="graph-legend-bar">
+                        <div class="legend-item"><span class="legend-dot" style="background-color: var(--risk-critical);"></span> Critical Risk</div>
+                        <div class="legend-item"><span class="legend-dot" style="background-color: var(--risk-high);"></span> High Risk</div>
+                        <div class="legend-item"><span class="legend-dot" style="background-color: var(--risk-medium);"></span> Medium Risk</div>
+                        <div class="legend-item"><span class="legend-dot" style="background-color: var(--accent-blue); width: 11px; height: 11px; border: 2px solid #ffffff;"></span> Selected Ego Center</div>
+                    </div>
+
+                    <!-- Clicked Node / Edge Inspector Drawer -->
+                    <div class="graph-info-drawer" id="graph-inspector">
+                        <h4>
+                            <span id="overlay-node-id">Node Inspector</span>
+                            <span class="badge badge-LOW" id="overlay-badge">LOW</span>
+                        </h4>
+                        <div style="margin-bottom: 8px; font-size: 0.74rem; color: var(--text-muted);" id="overlay-entity-type">Account Entity</div>
+                        <table class="spec-table" style="margin-bottom: 12px;">
+                            <tbody>
+                                <tr><td class="spec-label">Risk Score:</td><td class="spec-val" id="overlay-score">0.0</td></tr>
+                                <tr><td class="spec-label">Total Degree:</td><td class="spec-val" id="overlay-degree">0</td></tr>
+                                <tr><td class="spec-label">Betweenness:</td><td class="spec-val" id="overlay-betweenness">0.0000</td></tr>
+                                <tr><td class="spec-label">PageRank:</td><td class="spec-val" id="overlay-pagerank">0.0000</td></tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;" id="btn-overlay-investigate">Open Full Investigation</button>
+                    </div>
+
+                    <!-- Edge Click Inspector -->
+                    <div class="graph-info-drawer" id="graph-edge-inspector" style="top: 10px; left: 10px; right: auto;">
+                        <h4>
+                            <span>Transaction Flow Edge</span>
+                            <button style="background:none; border:none; cursor:pointer;" onclick="document.getElementById('graph-edge-inspector').style.display='none'">&times;</button>
+                        </h4>
+                        <table class="spec-table" style="margin-top: 6px;">
+                            <tbody>
+                                <tr><td class="spec-label">Sender Account:</td><td class="spec-val" id="edge-source">-</td></tr>
+                                <tr><td class="spec-label">Receiver Account:</td><td class="spec-val" id="edge-target">-</td></tr>
+                                <tr><td class="spec-label">Total Volume:</td><td class="spec-val" id="edge-amount">₹0.00</td></tr>
+                                <tr><td class="spec-label">Transfer Count:</td><td class="spec-val" id="edge-count">0</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: MODEL COMPARISON (Academic Evaluation) -->
+            <section id="view-models" class="view-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                            Empirical Model Comparison &amp; Feature Ablation Study
+                        </div>
+                        <div class="panel-meta">Academic Benchmark Validation (Ablation Analysis)</div>
+                    </div>
+
+                    <p style="font-size: 0.80rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.55;">
+                        To evaluate the contribution of distinct behavioral and topological dimensions, the detection engine benchmarks four experimental model configurations against the active transaction corpus. The study assesses whether graph centrality metrics fused with temporal and mule-pattern features provide superior detection resolution over transaction-only baselines.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="model-eval-table" id="table-model-variants">
+                            <thead>
+                                <tr>
+                                    <th style="width: 20%;">Model Configuration</th>
+                                    <th style="width: 35%;">Feature Space Architecture</th>
+                                    <th style="width: 15%;">Clustering Engine</th>
+                                    <th class="num" style="width: 15%;">High / Critical Detections</th>
+                                    <th class="num" style="width: 15%;">Avg Anomaly Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="model-variants-tbody">
+                                <tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 16px;">Loading benchmark evaluation metrics...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 7: REPORTING & DOSSIER EXPORT -->
+            <!-- The first table lists uploads. The second stays hidden until we know which upload's reports to show. -->
+            <section id="view-history" class="view-section">
+                <article class="panel history">
+                    <div class="panel-header"><h3>Previous datasets</h3><span id="dataset-count" role="status"></span></div>
+                    <div class="history-controls">
+                        <label>Search history<input class="form-control" type="search" id="dataset-search" placeholder="Dataset name, filename, date or #ID"></label>
+                        <label>Sort by<select class="form-control" id="dataset-sort">
+                            <option value="desc">Newest first</option><option value="asc">Oldest first</option>
+                            <option value="name">Name (A to Z)</option><option value="size">Most transactions</option>
+                        </select></label>
+                    </div>
+                    <div class="table-responsive">
+                        <table><thead><tr><th>Dataset / original file</th><th>Uploaded</th><th>Transactions</th><th>Accounts</th><th>High or critical</th><th>Actions</th></tr></thead>
+                        <tbody id="dataset-rows"></tbody></table>
+                    </div>
+                    <div class="history-pages">
+                        <button id="dataset-prev" class="btn btn-secondary">Previous</button>
+                        <span id="dataset-page"></span>
+                        <button id="dataset-next" class="btn btn-secondary">Next</button>
+                    </div>
+                </article>
+                <dialog id="rename-dialog" aria-labelledby="rename-heading">
+                    <form id="rename-form">
+                        <h3 id="rename-heading">Rename dataset</h3>
+                        <p id="rename-file"></p>
+                        <label>Dataset name<input class="form-control" required maxlength="100" id="rename-name" autocomplete="off"></label>
+                        <p id="rename-error" role="alert"></p>
+                        <div class="history-pages"><button class="btn btn-secondary" type="button" id="rename-cancel">Cancel</button>
+                        <button class="btn btn-primary" id="rename-save">Save name</button></div>
+                    </form>
+                </dialog>
+                <article id="past-reports" class="panel history" hidden>
+                    <div class="panel-header"><h3 id="selected-name" tabindex="-1">Saved reports</h3><span id="history-status" role="status"></span></div>
+                    <div class="history-controls">
+                        <input type="hidden" id="history-run">
+                        <label>Find an account<input class="form-control" id="history-query" type="search" placeholder="Account ID"></label>
+                        <a id="history-download" class="btn btn-secondary" hidden>Download analysis JSON</a>
+                    </div>
+                    <p id="history-summary"></p>
+                    <div class="table-responsive">
+                        <table><thead><tr><th>Account</th><th>Risk</th><th>Score</th><th>Saved report</th></tr></thead>
+                        <tbody id="history-list"></tbody></table>
+                    </div>
+                    <div class="history-pages"><button class="btn btn-secondary" id="history-prev">Previous</button>
+                    <span id="history-count"></span><button class="btn btn-secondary" id="history-next">Next</button></div>
+                </article>
+            </section>
+            <!-- This printable report uses the active data. Saved copies from earlier uploads live in History. -->
+            <section id="view-reports" class="view-section">
+                <div class="panel history report-link"><span>Viewing the active dataset. Previous analyses are available in History.</span>
+                    <button class="btn btn-secondary" id="open-history">View history &#8594;</button></div>
+                <div class="report-document">
+                    <div class="report-header">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <div class="meta" style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; color: var(--text-muted);">
+                                    Academic Final-Year Engineering Project
+                                </div>
+                                <h2>Money Mule Detection &amp; Transaction Network Analysis System</h2>
+                                <div class="meta">Comprehensive System Investigation Report &amp; Academic Evaluation Dossier</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="window.print()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                                Print / Save as PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Section 1: Project & Dataset Metadata -->
+                    <div class="report-section">
+                        <h3>1. Project Metadata &amp; Dataset Summary</h3>
+                        <p>
+                            This project implements a hybrid detection architecture for identifying money-mule accounts and routing networks in financial transaction data.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
+                            <div class="metric-block">
+                                <div class="metric-label">Monitored Transactions</div>
+                                <div class="metric-value" id="rep-total-tx" style="font-size: 1.15rem;">0</div>
+                            </div>
+                            <div class="metric-block">
+                                <div class="metric-label">Monitored Accounts</div>
+                                <div class="metric-value" id="rep-total-acc" style="font-size: 1.15rem;">0</div>
+                            </div>
+                            <div class="metric-block">
+                                <div class="metric-label">Total Volume</div>
+                                <div class="metric-value" id="rep-total-vol" style="font-size: 1.15rem;">₹0.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Report Section 2: Methodology -->
+                    <div class="report-section">
+                        <h3>2. Detection Methodology</h3>
+                        <p>
+                            The system integrates four complementary detection mechanisms:
+                        </p>
+                        <ul style="padding-left: 20px; font-size: 0.80rem; color: var(--text-secondary); line-height: 1.6;">
+                            <li><strong>Rule-Based Behavioral Scoring:</strong> Evaluates domain heuristics including rapid FIFO holding-time (&le;15 minutes), high pass-through ratios (&ge;80%), counterparty diversity, and burst transactions.</li>
+                            <li><strong>Graph Centrality Analytics (JGraphT):</strong> Constructs directed weighted transaction graphs to quantify Betweenness Centrality (identifying topological bridges) and PageRank (quantifying systemic influence).</li>
+                            <li><strong>Machine Learning Feature-Space Anomaly Scoring:</strong> Applies K-Means++ clustering and centroid Euclidean distance normalization to identify behavioral outliers.</li>
+                            <li><strong>Deterministic Two-Stage Network Proximity:</strong> Evaluates Stage 1 baseline risk, tags accounts meeting high-risk thresholds, and performs exactly one network proximity adjustment based on direct linkages to flagged entities.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Report Section 3: Detection Summary -->
+                    <div class="report-section">
+                        <h3>3. Detection Summary &amp; Risk Classification</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Risk Category</th>
+                                        <th>Score Threshold</th>
+                                        <th class="num">Account Count</th>
+                                        <th>Classification Rationale</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+                                        <td>81.0 – 100.0</td>
+                                        <td class="num" id="rep-count-critical">0</td>
+                                        <td>High pass-through with rapid outbound disbursement and direct high-risk linkages.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-HIGH">HIGH</span></td>
+                                        <td>61.0 – 80.9</td>
+                                        <td class="num" id="rep-count-high">0</td>
+                                        <td>Elevated fan-in/fan-out, burst activity, or topological bridge centrality.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+                                        <td>31.0 – 60.9</td>
+                                        <td class="num" id="rep-count-medium">0</td>
+                                        <td>Moderate behavioral anomalies requiring supervisory review.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-LOW">LOW</span></td>
+                                        <td>0.0 – 30.9</td>
+                                        <td class="num" id="rep-count-low">0</td>
+                                        <td>Standard transactional behavior matching commercial or retail baseline parameters.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Report Section 4: Individual Account Dossier Generator -->
+                    <div class="report-section">
+                        <h3>4. Individual Account Investigation Dossier</h3>
+                        <p>
+                            Generate a formal regulatory investigation dossier for an individual flagged account:
+                        </p>
+                        <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px;">
+                            <select class="form-control" id="rep-account-select" style="max-width: 280px;">
+                                <option value="">Select Account for Dossier Export...</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm" id="btn-rep-generate-dossier">Generate Printable Dossier</button>
+                        </div>
+                    </div>
+
+                    <!-- Report Section 5: Academic Limitations & Disclosures -->
+                    <div class="report-section">
+                        <h3>5. Academic Disclosures &amp; Limitations</h3>
+                        <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.6;">
+                            This investigation system operates under established academic constraints: (1) Network proximity adjustments are constrained to direct 1-hop connections to ensure deterministic runtime and avoid unbounded propagation; (2) In-memory graph processing utilizes JGraphT with memory scaling suitable for benchmark datasets; (3) Model comparisons use the accepted rows from the uploaded CSV. Risk scores are indicators for review.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Load the graph library before the workspace script tries to draw the network preview. -->
+    <script src="js/cytoscape.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
