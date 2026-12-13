@@ -68,6 +68,9 @@ if (form) {
                 showVerification(false);
                 notice.textContent = 'Unauthorized email address';
                 email.focus();
+            } else if (!verify && response.status === 502) {
+                showVerification(false);
+                notice.textContent = 'We could not send the code. Wait one minute and retry. If this continues, contact the workspace administrator.';
             } else if (!verify && response.status === 429) {
                 notice.textContent = 'Too many requests. Wait a minute before retrying. Limit: six codes per hour.';
             } else if (response.status === 403) {

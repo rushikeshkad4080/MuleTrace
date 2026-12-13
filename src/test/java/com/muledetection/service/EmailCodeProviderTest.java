@@ -61,7 +61,7 @@ class EmailCodeProviderTest {
 
     @Test
     void expiresAtFiveMinutes() {
-        provider.request(EMAIL, "a");
+        assertEquals(EmailCodeProvider.Outcome.ACCEPTED, provider.request(EMAIL, "a"));
         now = now.plusSeconds(300);
         assertThrows(BadCredentialsException.class, () -> login("a", messages.get(0)));
     }
@@ -93,7 +93,7 @@ class EmailCodeProviderTest {
     @Test
     void failedMailCannotLeaveAnActiveCode() throws Exception {
         failDelivery = true;
-        provider.request(EMAIL, "a");
+        assertEquals(EmailCodeProvider.Outcome.DELIVERY_FAILED, provider.request(EMAIL, "a"));
         assertThrows(BadCredentialsException.class, () -> login("a", messages.get(0)));
     }
 }

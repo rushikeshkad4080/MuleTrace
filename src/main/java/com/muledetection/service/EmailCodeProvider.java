@@ -23,6 +23,10 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
 // Spring uses this provider instead of the default generated password.
@@ -85,41 +89,51 @@ public class EmailCodeProvider implements AuthenticationProvider {
         }
     }
 
-    public enum Outcome { ACCEPTED, UNAUTHORIZED, LIMITED, UNAVAILABLE }
+    public enum Outcome { ACCEPTED, UNAUTHORIZED, LIMITED, UNAVAILABLE, DELIVERY_FAILED }
 
-    public synchronized Outcome request(String input, String session) {
+    public Outcome request(String input, String session) {
         String email = normalize(input);
-        if (approved.isEmpty()) return Outcome.UNAVAILABLE;
-        if (!approved.contains(email)) return Outcome.UNAUTHORIZED;
-        if (!mail.configured()) return Outcome.UNAVAILABLE;
-        Instant now = clock.instant();
-        var recent = requests.computeIfAbsent(email, ignored -> new ArrayDeque<>());
-        recent.removeIf(time -> !time.plusSeconds(3600).isAfter(now));
-        if (recent.size() >= 6 || (!recent.isEmpty() && recent.getLast().plusSeconds(60).isAfter(now))) return Outcome.LIMITED;
+        Challenge challenge;
+        FutureTask<Void> delivery;
+        synchronized (this) {
+            if (approved.isEmpty()) return Outcome.UNAVAILABLE;
+            if (!approved.contains(email)) return Outcome.UNAUTHORIZED;
+            if (!mail.configured()) return Outcome.UNAVAILABLE;
+            Instant now = clock.instant();
+            var recent = requests.computeIfAbsent(email, ignored -> new ArrayDeque<>());
+            recent.removeIf(time -> !time.plusSeconds(3600).isAfter(now));
+            if (recent.size() >= 6 || (!recent.isEmpty() && recent.getLast().plusSeconds(60).isAfter(now))) return Outcome.LIMITED;
 
-        String code = String.format(Locale.ROOT, "%08d", random.nextInt(100_000_000));
-        var challenge = new Challenge(session, digest(email, code), now.plusSeconds(300));
-        recent.add(now);
-        pending.put(email, challenge);
-        try {
-            executor.execute(() -> {
-                try {
-                    mail.send(email, code);
-                } catch (Exception failure) {
-                    if (failure instanceof InterruptedException) Thread.currentThread().interrupt();
-                    // Do not log the mail body, address, credentials or provider response.
-                    log.warn("Sign-in delivery failed ({})", failure.getClass().getSimpleName());
-                    synchronized (EmailCodeProvider.this) {
-                        pending.remove(email, challenge);
-                    }
-                }
+            String code = String.format(Locale.ROOT, "%08d", random.nextInt(100_000_000));
+            challenge = new Challenge(session, digest(email, code), now.plusSeconds(300));
+            recent.add(now);
+            pending.put(email, challenge);
+            delivery = new FutureTask<>(() -> {
+                mail.send(email, code);
+                return null;
             });
-        } catch (RejectedExecutionException busy) {
-            pending.remove(email, challenge);
-            log.warn("Sign-in delivery queue is full");
-            return Outcome.UNAVAILABLE;
         }
-        return Outcome.ACCEPTED;
+
+        // Wait for the provider outside the lock so other people can still sign in.
+        try {
+            executor.execute(delivery);
+            delivery.get(20, TimeUnit.SECONDS);
+            return Outcome.ACCEPTED;
+        } catch (RejectedExecutionException busy) {
+            log.warn("Sign-in delivery queue is full");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+        } catch (TimeoutException timeout) {
+            log.warn("Sign-in delivery timed out");
+        } catch (ExecutionException failure) {
+            // Raw exception messages can include private addresses or credentials.
+            log.warn("Sign-in delivery failed ({})", failure.getCause().getClass().getSimpleName());
+        }
+        delivery.cancel(true);
+        synchronized (this) {
+            pending.remove(email, challenge);
+        }
+        return Outcome.DELIVERY_FAILED;
     }
 
     // Checking and consuming happen under one lock. Two simultaneous requests cannot use the same code.

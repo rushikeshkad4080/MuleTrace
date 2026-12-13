@@ -66,8 +66,27 @@ public class SignInMail {
                     .header("Authorization", "Bearer " + apiKey)
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(payload))).build();
-            int status = client.send(request, HttpResponse.BodyHandlers.discarding()).statusCode();
-            if (status < 200 || status >= 300) throw new IOException("Mail provider rejected request");
+            HttpResponse<Void> response;
+            try {
+                response = client.send(request, HttpResponse.BodyHandlers.discarding());
+            } catch (IOException failure) {
+                log.warn("Resend connection failed. Check outbound HTTPS connectivity to api.resend.com.");
+                throw failure;
+            }
+            int status = response.statusCode();
+            if (status < 200 || status >= 300) {
+                // Only log our own hints. Provider error text may include a private email address.
+                String hint = switch (status) {
+                    case 401 -> "Check RESEND_API_KEY.";
+                    case 403 -> "Check API key permissions and sender domain verification. The resend.dev test sender can only email the Resend account owner.";
+                    case 400, 422 -> "Check MULETRACE_MAIL_FROM and recipient format in Resend Logs.";
+                    case 429 -> "Check sending limits and quota in Resend.";
+                    default -> "Check Resend API Logs and service status.";
+                };
+                log.warn("Resend rejected sign-in email (HTTP {}). {}", status, hint);
+                throw new IOException("Mail provider rejected request");
+            }
+            log.info("Resend accepted sign-in email. Check Resend Emails for delivery status.");
             return;
         }
         var message = new SimpleMailMessage();

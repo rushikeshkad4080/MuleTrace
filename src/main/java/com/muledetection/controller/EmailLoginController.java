@@ -39,6 +39,7 @@ public class EmailLoginController {
             case UNAUTHORIZED -> ResponseEntity.status(422).body("Unauthorized email address");
             case LIMITED -> ResponseEntity.status(429).body("Too many requests");
             case UNAVAILABLE -> ResponseEntity.status(503).build();
+            case DELIVERY_FAILED -> ResponseEntity.status(502).build();
             case ACCEPTED -> ResponseEntity.accepted().build();
         };
     }
