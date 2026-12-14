@@ -12,7 +12,8 @@
                 "MULETRACE_APPROVED_EMAILS": "${input:approved}",
                 "GMAIL_ADDRESS": "${input:sender}",
                 "GMAIL_APP_PASSWORD": "${input:appPassword}",
-                "RESEND_API_KEY": ""
+                "SERVER_ADDRESS": "127.0.0.1",
+                "SERVER_PORT": "8080"
             }
         }
     ],

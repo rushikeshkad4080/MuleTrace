@@ -29,7 +29,7 @@ class EmailCodeProviderTest {
             public ZoneId getZone() { return ZoneId.of("UTC"); }
             public Clock withZone(ZoneId zone) { return Clock.fixed(now, zone); }
         };
-        var mail = new SignInMail(null, null, "sender@example.com", "", "test", "test") {
+        var mail = new SignInMail(null, "sender@example.com", "test") {
             @Override
             public void send(String recipient, String code) throws java.io.IOException {
                 assertEquals(EMAIL, recipient);

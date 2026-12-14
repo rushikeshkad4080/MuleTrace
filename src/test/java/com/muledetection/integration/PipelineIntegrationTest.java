@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 // Run against a temporary database so tests can replace the active upload without touching saved work.
 @SpringBootTest(properties = {"spring.datasource.url=jdbc:h2:mem:pipeline;DB_CLOSE_DELAY=-1",
-        "app.login.emails=allowed@example.invalid", "app.login.resend-key=",
+        "app.login.emails=allowed@example.invalid",
         "spring.mail.username=", "spring.mail.password="})
 @AutoConfigureMockMvc
 class PipelineIntegrationTest {

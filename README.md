@@ -180,7 +180,7 @@ shared investigator password or console login. With no configuration, the
 public page loads but access to the workspace stays closed. Restart after
 changing the approved list or credentials.
 
-### Option A - Gmail SMTP
+### Local Gmail sign-in
 
 Use a dedicated Google account with 2-Step Verification and create an app
 password at https://myaccount.google.com/apppasswords if eligible.
@@ -193,7 +193,7 @@ that launch, not to a separate Maven terminal or a deployed service.
 
 If /auth/code returns HTTP 503, the approval list or mail configuration
 is incomplete. Check the startup warnings for the missing setting names.
-A 202 means the request was accepted for processing, not proof of delivery. See [Railway deployment](RAILWAY.md) for the hosted setup.
+HTTP 502 means sending failed. HTTP 202 means the mail server accepted the code.
 
 Alternative for PowerShell (replace the addresses with yours):
 
@@ -206,29 +206,15 @@ The sender also needs to be listed if they want to sign in. The default
 SMTP connection uses smtp.gmail.com on port 587 with required STARTTLS.
 PowerShell variables last for that terminal session. Keep secrets out of Git.
 
-### Option B - Resend over HTTPS
-
-For Render Free and Railway Free, Trial or Hobby use HTTPS delivery.
-Set these variables on the application service and redeploy:
-
-- MULETRACE_APPROVED_EMAILS = first@example.com,second@example.com
-- MULETRACE_MAIL_FROM = login@your-verified-domain.example
-- RESEND_API_KEY = your sending API key stored as a secret
-- SERVER_SERVLET_SESSION_COOKIE_SECURE = true (HTTPS deployments only)
-
-Use a sender on your verified domain. Gmail recipients can still receive
-these messages. RESEND_API_KEY takes precedence over SMTP. The server reads
-PORT if the host supplies it. See https://resend.com/docs/dashboard/domains/introduction.
-
 ### Sign in
 
-Open /workspace.html and request a code. A matching address receives an
+Open http://127.0.0.1:8080/workspace.html and request a code. A matching address receives an
 eight-digit code for this browser. Check spam and enter the latest code
 within five minutes. Five incorrect submissions invalidate it. Each address
 can receive at most one request per minute and six per rolling hour.
 A resend replaces the previous code. Unapproved addresses receive "Unauthorized email address". Throttled requests receive a separate message. A request accepted
 by the app does not guarantee inbox delivery. For delivery failures check
-the server log and the mail provider dashboard. Do not enable mail debug logs.
+the server log and the sender?s Gmail account. Do not enable mail debug logs.
 
 Use one app instance. Pending codes, limits and sessions are held in memory
 and reset on restart. Inactive sessions expire after 30 minutes. Every

@@ -21,7 +21,7 @@ public class HealthController {
         this.codes = codes;
     }
 
-    // Railway should wait for the previous analysis to load before directing traffic here.
+    // Wait for the saved analysis to load before reporting that the workspace is ready.
     // Check configuration without sending mail or exposing credentials or upload details.
     @GetMapping("/healthz")
     public ResponseEntity<Void> readiness() {
